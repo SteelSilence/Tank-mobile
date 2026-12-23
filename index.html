@@ -61,15 +61,15 @@
                 }
             }
 
-            canvas {
-                image-rendering: optimizeSpeed;
-                -webkit-interpolation-mode: nearest-neighbor;
-                -ms-touch-action: none;
-                touch-action: none;
-                margin: 0px;
-                padding: 0px;
-                border: 0px;
-            }
+			canvas {
+				-ms-touch-action: none;
+				touch-action: none;
+				margin: 0px;
+				padding: 0px;
+				border: 0px;
+				max-width: 100vw;
+				max-height: 100vh;
+			}
 
             :-webkit-full-screen #canvas {
                 width: 100%;
