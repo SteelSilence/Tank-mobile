@@ -1,6 +1,6 @@
 {
-  "name": "Tank Survivors",
-  "short_name": "Tank Survivors",
+  "name": "Tank mobile",
+  "short_name": "Tank mobile",
   "start_url": "./index.html",
   "display": "fullscreen",
   "orientation": "landscape",
