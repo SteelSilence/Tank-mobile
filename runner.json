@@ -3,9 +3,11 @@
 "runner.wasm",
 "audio-worklet.js",
 "game.unx",
-"assets/sound2.ogg" ], "manifestFilesMD5" : [ "8bcd8dcb197c3e2af36091086fd42d40",
+"assets/sound2.ogg",
+"assets/sound7.ogg" ], "manifestFilesMD5" : [ "8bcd8dcb197c3e2af36091086fd42d40",
 "8a63a9bae1c85aa83f3140e38e7d655d",
 "16032eb2c26cd5a8356d14ebe38c5ac8",
 "e8f1e8db8cf996f8715a6f2164c2e44e",
-"b6b7498862e468adce0f097c6713b6d4",
-"a86d05a63f9165e0e61fc2001d7773e1" ], "mainJS" : "runner.js", "unx": "game.unx", "index": "index.html", "runner": {"version": "2026.1.1.30", "yyc": false}}
+"fe4e8f1e1e6aecf0c8043fb81cef1b48",
+"a86d05a63f9165e0e61fc2001d7773e1",
+"7212d6f48e21e271784d7e94db73f869" ], "mainJS" : "runner.js", "unx": "game.unx", "index": "index.html", "runner": {"version": "2026.1.1.30", "yyc": false}}
