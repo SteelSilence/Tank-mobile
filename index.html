@@ -14,7 +14,6 @@
     <title>Tank mobile</title>
 
     <style>
-
       @-webkit-keyframes rotation {
         from {
           -webkit-transform: rotate(0deg);
@@ -428,63 +427,65 @@
       .relay-rtt {
         stroke-width: 2;
       }
-	  	html, body, canvas.emscripten {
-	  touch-action: none;
-	  overscroll-behavior: none;
-	  -webkit-user-select: none;
-	  user-select: none;
-	  -webkit-touch-callout: none;
-	}
+	  
+		html, body, canvas.emscripten {
+		  touch-action: none;
+		  overscroll-behavior: none;
+		  -webkit-user-select: none;
+		  user-select: none;
+		  -webkit-touch-callout: none;
+		}
 		
-html, body {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  height: 100dvh !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-  background: #060612;
-}
+		html, body {
+		  position: fixed !important;
+		  top: 0 !important;
+		  left: 0 !important;
+		  width: 100vw !important;
+		  height: 100vh !important;
+		  height: 100dvh !important;
+		  margin: 0 !important;
+		  padding: 0 !important;
+		  overflow: hidden !important;
+		  background: #060612;
+		}
 
-#canvas, canvas.emscripten {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  width: 100vw !important;
-  height: 100vh !important;
-  height: 100dvh !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  display: block !important;
-}
+		#canvas, canvas.emscripten {
+		  position: fixed !important;
+		  top: 0 !important;
+		  left: 0 !important;
+		  width: 100vw !important;
+		  height: 100vh !important;
+		  height: 100dvh !important;
+		  margin: 0 !important;
+		  padding: 0 !important;
+		  display: block !important;
+		}
 
-	#rotate-overlay {
-	  display: none;
-	  position: fixed;
-	  top: 0;
-	  left: 0;
-	  width: 100%;
-	  height: 100%;
-	  background-color: #111111;
-	  color: #ffffff;
-	  z-index: 99999;
-	  flex-direction: column;
-	  align-items: center;
-	  justify-content: center;
-	  font-family: sans-serif;
-	  text-align: center;
-	  padding: 20px;
-	  box-sizing: border-box;
-	}
+		#rotate-overlay {
+		  display: none;
+		  position: fixed;
+		  top: 0;
+		  left: 0;
+		  width: 100%;
+		  height: 100%;
+		  background-color: #111111;
+		  color: #ffffff;
+		  z-index: 99999;
+		  flex-direction: column;
+		  align-items: center;
+		  justify-content: center;
+		  font-family: sans-serif;
+		  text-align: center;
+		  padding: 20px;
+		  box-sizing: border-box;
+		}
 
-	@media screen and (orientation: portrait) and (max-width: 900px) {
-	  #rotate-overlay {
-		display: flex;
-	  }
-	}
+		@media screen and (orientation: portrait) and (max-width: 900px) {
+		  #rotate-overlay {
+			display: flex;
+		  }
+		}
+	
     </style>
 
     <!-- Custom PostStyle code is injected here -->
@@ -508,8 +509,8 @@ html, body {
 	  <div style="font-size: 48px; margin-bottom: 16px;">📱↻</div>
 	  <div style="font-size: 20px; font-weight: bold;">Поверните телефон горизонтально</div>
 	  <div style="font-size: 14px; color: #aaaaaa; margin-top: 8px;">Игра работает только в альбомной ориентации</div>
-	</div>    
-
+	</div>
+	
     <!-- Custom PreCanvas code is injected here -->
     
 
@@ -523,6 +524,7 @@ html, body {
 
     <!-- Custom PostCanvas code is injected here -->
     
+
     <div id="pauseMenuContainer" hidden>
       <div id="pauseMenuBorder">
         <div id="pauseMenu">
@@ -813,24 +815,23 @@ html, body {
               canvasElement.style.display = "block";
             }
           }
-		  
 			if (text && text.indexOf("Downloading") !== -1) {
-			  text = "Загрузка данных...";
+			text = "Загрузка данных...";
 			}
 			statusElement.innerHTML = text;
         },
         totalDependencies: 0,
         monitorRunDependencies: function (left) {
           this.totalDependencies = Math.max(this.totalDependencies, left);
-          Module.setStatus(
-            left
-              ? "Подготовка... (" +
-                  (this.totalDependencies - left) +
-                  "/" +
-                  this.totalDependencies +
-                  ")"
-              : "Загрузка завершена."
-          );
+			Module.setStatus(
+			  left
+				? "Подготовка... (" +
+					(this.totalDependencies - left) +
+					"/" +
+					this.totalDependencies +
+					")"
+				: "Загрузка завершена."
+			);
         },
       };
       Module.setStatus("Загрузка игры...");
@@ -912,7 +913,7 @@ html, body {
 "8a63a9bae1c85aa83f3140e38e7d655d",
 "16032eb2c26cd5a8356d14ebe38c5ac8",
 "e8f1e8db8cf996f8715a6f2164c2e44e",
-"96a0e1d1eaf55d34fe299e2b87cc3b1a" ];
+"98f9088e41b9c9e64d78ce9e709bf323" ];
       }
 
       function onFirstFrameRendered()
