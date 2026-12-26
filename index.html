@@ -10,11 +10,9 @@
     <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
 
     <!-- Builtin injector for disabling cache -->
-	
-    <link rel="manifest" href="manifest.json" />
-	<link rel="apple-touch-icon" href="icon.png" />
+    
 
-    <title>Tank mobile</title>
+    <title>Created with GameMaker:Studio</title>
 
     <!-- Custom PreStyle code is injected here -->
     
@@ -433,37 +431,42 @@
       .relay-rtt {
         stroke-width: 2;
       }
+	  	html, body, canvas.emscripten {
+	  touch-action: none;
+	  overscroll-behavior: none;
+	  -webkit-user-select: none;
+	  user-select: none;
+	  -webkit-touch-callout: none;
+	}
+
+	#rotate-overlay {
+	  display: none;
+	  position: fixed;
+	  top: 0;
+	  left: 0;
+	  width: 100%;
+	  height: 100%;
+	  background-color: #111111;
+	  color: #ffffff;
+	  z-index: 99999;
+	  flex-direction: column;
+	  align-items: center;
+	  justify-content: center;
+	  font-family: sans-serif;
+	  text-align: center;
+	  padding: 20px;
+	  box-sizing: border-box;
+	}
+
+	@media screen and (orientation: portrait) and (max-width: 900px) {
+	  #rotate-overlay {
+		display: flex;
+	  }
+	}
     </style>
 
     <!-- Custom PostStyle code is injected here -->
     
-	<style>
-    #rotate-overlay {
-        display: none;
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: #111111;
-        color: #ffffff;
-        z-index: 99999;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        font-family: sans-serif;
-        text-align: center;
-        padding: 20px;
-        box-sizing: border-box;
-    }
-
-    @media screen and (orientation: portrait) and (max-width: 900px) {
-        #rotate-overlay {
-            display: flex;
-        }
-    }
-</style>
-
 
     <!-- Builtin injector for injecting flurry analytics code -->
     
@@ -476,16 +479,14 @@
   
 
   <body>
-  
-    <div id="rotate-overlay">
-        <div style="font-size: 48px; margin-bottom: 16px;">📱↻</div>
-        <div style="font-size: 20px; font-weight: bold;">Поверните телефон горизонтально</div>
-        <div style="font-size: 14px; color: #aaaaaa; margin-top: 8px;">Игра работает только в альбомной ориентации</div>
-    </div>
-
 
     <!-- Custom BodyStart code is injected here -->
-    
+
+	<div id="rotate-overlay">
+	  <div style="font-size: 48px; margin-bottom: 16px;">📱↻</div>
+	  <div style="font-size: 20px; font-weight: bold;">Поверните телефон горизонтально</div>
+	  <div style="font-size: 14px; color: #aaaaaa; margin-top: 8px;">Игра работает только в альбомной ориентации</div>
+	</div>    
 
     <!-- Custom PreCanvas code is injected here -->
     
@@ -500,26 +501,21 @@
 
     <!-- Custom PostCanvas code is injected here -->
     
-
     <div id="pauseMenuContainer" hidden>
       <div id="pauseMenuBorder">
         <div id="pauseMenu">
-          <button id="resumeButton" onclick="resume()">
-            Resume
-          </button>
-          <button id="quitButton" onclick="quitIfSupported()">
-            Quit
-          </button>
+          <button id="resumeButton" onclick="resume()">Продолжить</button>
+          <button id="quitButton" onclick="quitIfSupported()">Выйти</button>
         </div>
-        </div>
+      </div>
     </div>
+
     <div class="loading">
       <div class="spinner" id="spinner"></div>
-      <div class="emscripten" id="status">Downloading...</div>
-
+      <div class="emscripten" id="status">Загрузка...</div>
       <progress value="0" max="100" id="progress" hidden="1"></progress>
-      <img id="QRCode" class="qrCode" src="runner.svg" alt="URL QR Code" hidden="1"></img>
-      <img id="QR2Code" class="qrCode" src="runnerLocal.svg" alt="URL QR2 Code" hidden="1"></img>
+      <img id="QRCode" class="qrCode" alt="URL QR Code" hidden="1" />
+      <img id="QR2Code" class="qrCode" alt="URL QR2 Code" hidden="1" />
     </div>
 
     <div class="floating-control" id="multiplayer-stats-container">
@@ -619,13 +615,6 @@
       <div id="messages">
       </div>
     </div>
-
-   <script async
-     data-ad-client="ca-pub-123"
-     data-ad-frequency-hint="30s"
-     data-adbreak-test="on"
-     src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js">
-   </script>
 
    <script>
      window.adsbygoogle = window.adsbygoogle || [];
@@ -802,26 +791,30 @@
               canvasElement.style.display = "block";
             }
           }
-          statusElement.innerHTML = text;
+		  
+			if (text && text.indexOf("Downloading") !== -1) {
+			  text = "Загрузка данных...";
+			}
+			statusElement.innerHTML = text;
         },
         totalDependencies: 0,
         monitorRunDependencies: function (left) {
           this.totalDependencies = Math.max(this.totalDependencies, left);
           Module.setStatus(
             left
-              ? "Preparing... (" +
+              ? "Подготовка... (" +
                   (this.totalDependencies - left) +
                   "/" +
                   this.totalDependencies +
                   ")"
-              : "All downloads complete."
+              : "Загрузка завершена."
           );
         },
       };
-      Module.setStatus("Downloading...");
+      Module.setStatus("<!-- ...");
       window.onerror = function (event) {
         // TODO: do not warn on ok events like simulating an infinite loop or exitStatus
-        Module.setStatus("Exception thrown, see JavaScript console");
+        Module.setStatus("Ошибка запуска. Обновите страницу"");
         spinnerElement.style.display = "none";
         Module.setStatus = function (text) {
           if (text) Module.printErr("[post-exception status] " + text);
@@ -888,8 +881,7 @@
 "runner.js",
 "runner.wasm",
 "audio-worklet.js",
-"game.unx",
-"assets/sound2.ogg" ].join( ";");
+"game.unx" ].join( ";");
       }
 
       function manifestFilesMD5()
@@ -898,8 +890,7 @@
 "8a63a9bae1c85aa83f3140e38e7d655d",
 "16032eb2c26cd5a8356d14ebe38c5ac8",
 "e8f1e8db8cf996f8715a6f2164c2e44e",
-"360a12f7e13b5953462f22aa588c94f7",
-"a86d05a63f9165e0e61fc2001d7773e1" ];
+"96a0e1d1eaf55d34fe299e2b87cc3b1a" ];
       }
 
       function onFirstFrameRendered()
