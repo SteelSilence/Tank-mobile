@@ -435,6 +435,16 @@
 	  user-select: none;
 	  -webkit-touch-callout: none;
 	}
+	html, body {
+	  position: fixed;
+	  inset: 0;
+	  width: 100%;
+	  height: 100%;
+	  margin: 0;
+	  padding: 0;
+	  overflow: hidden;
+	  background: #060612;
+	}
 
 	#rotate-overlay {
 	  display: none;
@@ -967,36 +977,12 @@
           return;
         }
 
-        if (!CHANGE_ASPECT_RATIO) {
-          return;
-        }
-        
-        if (startingHeight === undefined && startingWidth === undefined) {
-          return;
-        }
-
         canvasElement.classList.add("active");
-
-        const maxWidth = window.innerWidth;
-        const maxHeight = window.innerHeight;
-        var newHeight, newWidth;
-
-        // Find the limiting dimension.
-        var heightQuotient = startingHeight / maxHeight;
-        var widthQuotient = startingWidth / maxWidth;
-
-        if (heightQuotient > widthQuotient) {
-          // Max out on height.
-          newHeight = maxHeight;
-          newWidth = newHeight * startingAspect;
-        } else {
-          // Max out on width.
-          newWidth = maxWidth;
-          newHeight = newWidth / startingAspect;
-        }
-
-        canvasElement.style.height = newHeight + "px";
-        canvasElement.style.width = newWidth + "px";
+        canvasElement.style.position = "fixed";
+        canvasElement.style.left = "0px";
+        canvasElement.style.top = "0px";
+        canvasElement.style.width = "100%";
+        canvasElement.style.height = "100%";
       }
 
       function pause() { // Don't change the name - GX Mobile calls it when the app becomes inactive.
