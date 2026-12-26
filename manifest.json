@@ -1,18 +1,16 @@
 {
   "name": "Tank mobile",
   "short_name": "Tank mobile",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
+  "start_url": "./index.html",
+  "display": "fullscreen",
   "orientation": "landscape",
-  "background_color": "#060612",
-  "theme_color": "#060612",
+  "background_color": "#000000",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "icon.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }
