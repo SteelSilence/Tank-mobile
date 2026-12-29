@@ -14,26 +14,43 @@ jobs:
           pip install playwright
           playwright install --with-deps webkit
 
-      - name: Скриншот игры на движке Safari
+      - name: Скриншоты заставки, меню и геймплея в Safari
         run: |
           python -c "
           import os
           from playwright.sync_api import sync_playwright
           url = os.environ['GAME_URL']
-          print('Открываю:', url)
           with sync_playwright() as p:
               browser = p.webkit.launch()
               page = browser.new_page(**p.devices['iPhone 15 landscape'])
-              page.on('console', lambda msg: print(f'[{msg.type}] {msg.text}'))
+              page.on('console', lambda msg: print(f'[{msg.type}] {msg.text}') if 'Audio_EngineInvokeCallback' not in msg.text else None)
               page.on('pageerror', lambda err: print('ОШИБКА:', err))
+
               page.goto(url, wait_until='networkidle')
-              page.wait_for_timeout(12000)
-              page.screenshot(path='iphone_result.png')
+              page.wait_for_timeout(10000)
+              page.screenshot(path='1_splash.png')
+
+              vp = page.viewport_size
+              cx, cy = vp['width'] / 2, vp['height'] / 2
+
+              # 1-й тап: проходим заставку в главное меню
+              page.touchscreen.tap(cx, cy)
+              page.wait_for_timeout(2000)
+              page.screenshot(path='2_menu.png')
+
+              # 2-й тап: жмём «НОВАЯ ИГРА» (находится чуть выше центра на _cy - 15)
+              page.touchscreen.tap(cx, cy - 8)
+              page.wait_for_timeout(3000)
+              page.screenshot(path='3_gameplay.png')
+
               browser.close()
           "
 
-      - name: Сохранение скриншота
-        uses: actions/upload-artifact@v4
+      - name: Сохранение скриншотов
+        uses: actions/upload-artifact@v5
         with:
-          name: iphone-screenshot
-          path: iphone_result.png
+          name: iphone-full-check
+          path: |
+            1_splash.png
+            2_menu.png
+            3_gameplay.png
