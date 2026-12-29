@@ -1,26 +1,32 @@
-name: Проверка в Safari (macOS)
+name: Проверка в Safari (WebKit)
 
 on:
   workflow_dispatch:
 
 jobs:
   screenshot:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
+    env:
+      GAME_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
     steps:
       - name: Установка Playwright и WebKit
         run: |
-          pip3 install playwright
-          playwright install webkit
+          pip install playwright
+          playwright install --with-deps webkit
 
       - name: Скриншот игры на движке Safari
         run: |
-          python3 -c "
+          python -c "
+          import os
           from playwright.sync_api import sync_playwright
+          url = os.environ['GAME_URL']
+          print('Открываю:', url)
           with sync_playwright() as p:
               browser = p.webkit.launch()
               page = browser.new_page(**p.devices['iPhone 15 landscape'])
+              page.on('console', lambda msg: print(f'[{msg.type}] {msg.text}'))
               page.on('pageerror', lambda err: print('ОШИБКА:', err))
-              page.goto('https://steelsilence.github.io/Tank-mobile', wait_until='networkidle')
+              page.goto(url, wait_until='networkidle')
               page.wait_for_timeout(12000)
               page.screenshot(path='iphone_result.png')
               browser.close()
