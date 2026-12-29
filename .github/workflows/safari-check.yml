@@ -27,19 +27,27 @@ jobs:
               page.on('pageerror', lambda err: print('ОШИБКА:', err))
 
               page.goto(url, wait_until='networkidle')
-              page.wait_for_timeout(10000)
+              # Ждём 15 секунд, чтобы Wasm и game.unx гарантированно распаковались
+              page.wait_for_timeout(15000)
               page.screenshot(path='1_splash.png')
 
               vp = page.viewport_size
               cx, cy = vp['width'] / 2, vp['height'] / 2
 
-              # 1-й тап: проходим заставку в главное меню
-              page.touchscreen.tap(cx, cy)
-              page.wait_for_timeout(2000)
+              # Функция долгого нажатия (150 мс = ~9 кадров игры), чтобы GML точно поймал клик
+              def real_press(x, y):
+                  page.mouse.move(x, y)
+                  page.mouse.down()
+                  page.wait_for_timeout(150)
+                  page.mouse.up()
+
+              # 1-е нажатие: проходим заставку в главное меню
+              real_press(cx, cy)
+              page.wait_for_timeout(2500)
               page.screenshot(path='2_menu.png')
 
-              # 2-й тап: жмём «НОВАЯ ИГРА» (находится чуть выше центра на _cy - 15)
-              page.touchscreen.tap(cx, cy - 8)
+              # 2-е нажатие: жмём «НОВАЯ ИГРА» (чуть выше центра экрана)
+              real_press(cx, cy - 8)
               page.wait_for_timeout(3000)
               page.screenshot(path='3_gameplay.png')
 
